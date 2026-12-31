@@ -1,6 +1,6 @@
 # 万创·图瞳 · Vantron Pupil
 
-[简体中文](#功能一览) · [English](#english)
+[下载扩展源码 · Download source ZIP](./vantron-pupil-0.5.29-source.zip) · [简体中文](#功能一览) · [English](#english)
 
 **Windows 万能文件预览器 · Universal File Viewer for Windows**
 
@@ -35,11 +35,11 @@ Windows x64 · 0.5.29 测试版 · 扩展源码采用 [GPL-3.0-only](LICENSE)
 | 压缩包与镜像 | ZIP、7Z、RAR、TAR、GZ、ISO | 目录、选中条目的预览或提取 |
 | 刺绣与绘图 | DST、PES、JEF、PLT、HPGL、CF2、CFF2 | 针迹和基础路径 |
 
-[查看全部登记后缀](modules/MediaTypes.cs) · [查看格式限制](0.5.29-格式等级与复核.md)
+源码包中的 `modules/MediaTypes.cs` 列出全部登记后缀 · [查看格式限制](0.5.29-格式等级与复核.md)
 
 ## 快速体验
 
-没有桌面内核也可以使用合同扫描模块。在仓库根目录用 Node.js 运行下面的命令。
+没有桌面内核也可以使用合同扫描模块。下载并解压上方源码包，在解压后的根目录用 Node.js 运行下面的命令。
 
 ```sh
 node offline.cjs
@@ -62,12 +62,12 @@ node offline.cjs
 
 本仓库提供 Windows 启动器、文件索引、预览扩展、扫描与测量工具、构建脚本和部分回归测试。桌面版基于指定的 0.4.8 Windows x64 发行包构建。**原版 Rust 内核源码、原版程序和安装包未包含在仓库中**，仅克隆本仓库无法从零编译完整桌面版。
 
-| 目录 | 内容 |
+| 源码包内目录 | 内容 |
 | --- | --- |
-| [modules](modules/) | C# 启动器、搜索索引、文件关联、播放器及前端功能 |
-| [modelkit](modelkit/) | 三维模型、图片、文档、动画与压缩包预览 |
-| [installer](installer/) | 自定义安装目录、组件选择与覆盖升级脚本 |
-| [qa](qa/) | 单位换算、搜索与格式筛选测试 |
+| modules | C# 启动器、搜索索引、文件关联、播放器及前端功能 |
+| modelkit | 三维模型、图片、文档、动画与压缩包预览 |
+| installer | 自定义安装目录、组件选择与覆盖升级脚本 |
+| qa | 单位换算、搜索与格式筛选测试 |
 
 ## 参与改进
 
@@ -109,10 +109,11 @@ The index filters **402 file extensions**. Preview levels range from full render
 
 ### Try the standalone scanner
 
-Run `node offline.cjs` from the repository root and open `合同扫描-离线版.html` in Edge or Chrome. The scanner works without the desktop runtime or an npm install.
+Download and extract the source ZIP above, then run `node offline.cjs` from the extracted directory and open `合同扫描-离线版.html` in Edge or Chrome. The scanner works without the desktop runtime or an npm install.
 
 ### Source and license
 
 This repository contains the launcher, index, preview extensions, scanning and measurement tools, build scripts and selected tests. Building the desktop application requires the original Windows x64 0.4.8 distribution. The original Rust core, base binaries and installers are excluded. See the [build guide](BUILD.md) for prerequisites.
 
 Original extension code is released under [GPL-3.0-only](LICENSE). Third-party components retain their own licenses.
+

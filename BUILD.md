@@ -1,5 +1,7 @@
 # 构建与验证
 
+请先下载并解压[扩展源码包](./vantron-pupil-0.5.29-source.zip)，以下路径均相对于解压后的源码根目录。
+
 ## 可独立运行
 
 在仓库根目录使用 Node.js 24 运行以下命令。搜索测试另需 Windows x64、PowerShell 7 和 .NET Framework 4.x。
@@ -32,8 +34,9 @@ node build.cjs
 
 ## 第三方组件
 
-- [pdf-lib](https://github.com/Hopding/pdf-lib) 的浏览器版本位于 vendor，附带 [MIT 许可](vendor/LICENSE.md)。
-- [LibVLC 与插件](vendor/VideoLAN.txt) 按原许可提供，仓库只包含构建清单及许可说明。
-- [WebView2、cadmpeg 与 rvt-rs](modelkit/restore.ps1) 由恢复脚本获取并校验。JavaScript 和 WebAssembly 依赖见 [package.json](modelkit/package.json) 与锁文件。
+- [pdf-lib](https://github.com/Hopding/pdf-lib) 的浏览器版本位于 vendor，附带 MIT 许可（源码包内的 `vendor/LICENSE.md`）。
+- LibVLC 与插件（源码包内的 `vendor/VideoLAN.txt`） 按原许可提供，仓库只包含构建清单及许可说明。
+- WebView2、cadmpeg 与 rvt-rs（源码包内的 `modelkit/restore.ps1`） 由恢复脚本获取并校验。JavaScript 和 WebAssembly 依赖见 package.json（源码包内的 `modelkit/package.json`） 与锁文件。
 - [Inno Setup 简体中文翻译](https://github.com/kira-96/Inno-Setup-Chinese-Simplified-Translation) 由原作者维护。打包前请从该项目取得对应版本，并保存到 installer/ChineseSimplified.isl。
+
 
