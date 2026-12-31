@@ -1,0 +1,6 @@
+Video playback uses dynamically loaded LibVLC 3.0.24 (x64) and selected plugins from VideoLAN.LibVLC.Windows 3.0.24.
+Copyright VideoLAN and VLC contributors. The NuGet package declares LGPL-2.1-or-later. Individual plugins and their dependencies retain their respective licenses. See LGPL-2.1.txt and GPL-2.0.txt.
+Unmodified binary distribution: https://www.nuget.org/packages/VideoLAN.LibVLC.Windows/3.0.24
+VLC sources and build recipes: https://download.videolan.org/pub/videolan/vlc/3.0.24/ and https://code.videolan.org/videolan/vlc/-/tree/3.0.24
+Packaging: https://code.videolan.org/videolan/libvlc-nuget
+The player loads replaceable libraries in its own runtime directory. No warranty is provided.

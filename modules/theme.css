@@ -1,0 +1,185 @@
+/* A fixed hit target, with the same SVG paths throughout the transition. */
+html.vp-theme-change *:not(.vp-orb,.vp-rays,.vp-star),html.vp-theme-change *::before,html.vp-theme-change *::after{transition:none!important}
+.vp-rays,.vp-star{transform-box:view-box}
+.vp-rays{transform-origin:12px 12px}
+.vp-star{transform-origin:17px 6px}
+[data-orb=moon] .vp-rays{opacity:0;transform:rotate(45deg) scale(.45)}
+[data-orb=sun] .vp-star{opacity:0;transform:rotate(-65deg) scale(.1)}
+@media (prefers-reduced-motion:no-preference){
+ html:not(.reduce-motion) .vp-theme-toggle .vp-orb{transition:d .38s cubic-bezier(.4,0,.18,1)}
+ html:not(.reduce-motion) .vp-theme-toggle :is(.vp-star,.vp-rays){transition:transform .26s cubic-bezier(.25,.7,.2,1),opacity .14s ease-out}
+ html:not(.reduce-motion) .vp-theme-toggle :is([data-orb=moon] .vp-star,[data-orb=sun] .vp-rays){transition-delay:.15s}
+}
+@property --vp-front{syntax:"<percentage>";inherits:false;initial-value:-18%}
+@keyframes vp-reveal{from{--vp-front:-18%}to{--vp-front:100%}}
+@keyframes vp-blend{from{opacity:0}to{opacity:1}}
+html.vp-theme-sweep::view-transition{pointer-events:none}
+html.vp-theme-sweep::view-transition-group(root){animation:none}
+html.vp-theme-sweep::view-transition-old(root),html.vp-theme-sweep::view-transition-new(root){mix-blend-mode:normal;animation:none}
+html.vp-theme-sweep::view-transition-new(root){animation:vp-blend .32s ease-out both}
+@supports (mask-image:radial-gradient(circle,black,transparent)) or (-webkit-mask-image:radial-gradient(circle,black,transparent)){
+ html.vp-theme-sweep::view-transition-new(root){
+  -webkit-mask-image:radial-gradient(circle farthest-corner at var(--vp-x) var(--vp-y),#000 var(--vp-front),transparent calc(var(--vp-front) + 18%));
+  mask-image:radial-gradient(circle farthest-corner at var(--vp-x) var(--vp-y),#000 var(--vp-front),transparent calc(var(--vp-front) + 18%));
+  animation:vp-reveal .48s cubic-bezier(.26,.52,.22,1) both
+ }
+}
+#root>header .vp-theme-toggle{padding:0;width:34px;flex:none}
+#root>header .vp-theme-toggle svg{pointer-events:none}
+#root .vp-theme-row{display:flex;align-items:center;justify-content:space-between;padding-block:8px 4px}
+.vp-theme-row>div{display:flex;background:#111111;border:1px solid var(--line);padding:3px;border-radius:10px;gap:3px}
+#root .vp-theme-row button{display:flex;align-items:center;padding-inline:12px;gap:7px;border-radius:7px;font-size:13px;height:29px;color:var(--muted)}
+#root .vp-theme-row button[aria-pressed=true]{background:#3a3a3a;color:white;box-shadow:0 1px 4px #0002}
+.vp-theme-row svg{width:16px;height:16px}
+#root .veil section[aria-label=设置]{max-height:94vh;overflow:auto}
+#root .ds-actions button:active:not(:disabled){box-shadow:inset 0 0 0 2px #81818144;transform:none}
+#root :is(.vp-theme-toggle,.vp-theme-row button,.ds-launch,.ds-actions button):focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:880px){
+ #root>header .search{flex-basis:23vw}
+ #root>header button.ds-find span{display:none}
+ #root>header{gap:2px;padding-right:10px}
+}
+/* White and graphite palette. No filter over content, thumbnails or samples. */
+:root[data-theme=light]{
+ color-scheme:light;--base:#ffffff;--panel:#ffffff;--card:#ffffff;--sub:#f7f7f7;--line:#e6e6e6;--edge:#dfdfdf;
+ --lit:#1e1e1e;--ink:#272727;--body:#434343;--muted:#656565;--soft:#f5f5f5;
+ --hover:#f4f4f4;--selected:#eeeeee;--edge2:#d3d3d3;--low:#1d1d1d10;--alert:#914610;
+ color:var(--ink);background:var(--base);accent-color:var(--ink)
+}
+:where(:root[data-theme=light]) :is(button,select):hover:not(:disabled){background-color:var(--hover)}
+:root[data-theme=light] small{color:var(--muted)}
+:root[data-theme=light] :is(select,option){color:var(--ink);background-color:var(--panel)}
+:root[data-theme=light] input[type=range],:root[data-theme=light] input[type=checkbox]{accent-color:var(--ink)}
+:root[data-theme=light] ::-webkit-scrollbar-thumb{background:#c9c9c9}
+:root[data-theme=light] :is(.nav,.ds-scroll,.inspector,.info,.layers,.vp-size,.options,.vf-list,.scroller){scrollbar-color:#cacaca transparent}
+:root[data-theme=light] #root>:is(header,footer),:root[data-theme=light] #root .ds-nav{background:var(--panel)}
+:root[data-theme=light] #root .brand{border-color:var(--line)}
+:root[data-theme=light] #root .brand img{background:#fff;box-shadow:0 0 0 1px var(--line)}
+:root[data-theme=light] #root .ds-route{border-color:var(--line)}
+:root[data-theme=light] #root>header button[title=设置]:before{background:var(--line)}
+:root[data-theme=light] #root>header button,:root[data-theme=light] #root>footer{color:var(--body)}
+:root[data-theme=light] #root>header :is(.brand small,.search kbd){color:var(--muted);border-color:var(--line)}
+:root[data-theme=light] #root>header .search{background:var(--base);border-color:var(--line);color:var(--muted)}
+:root[data-theme=light] #root>header .search:focus-within{background:var(--card);border-color:#9087aa;box-shadow:0 0 0 3px var(--low)}
+:root[data-theme=light] #root>header .search input{color:var(--ink)}
+:root[data-theme=light] #root :is(.st-panel-left,.st-panel-right)[aria-expanded=false]{background:var(--selected);color:var(--ink)}
+:root[data-theme=light] #root .ds-nav :is(h4,button svg,.ds-folder){color:var(--muted);border-color:var(--edge2)}
+:root[data-theme=light] #root .ds-nav button{color:var(--body)}
+:root[data-theme=light] #root .ds-nav button:hover{background:var(--soft);color:var(--lit)}
+:root[data-theme=light] #root .ds-nav button.active{background:var(--selected);color:#2f2f2f;box-shadow:none}
+:root[data-theme=light] #root .ds-nav button.active svg{color:var(--ink)}
+:root[data-theme=light] #root .ds-nav>button.active:before{background:var(--ink)}
+:root[data-theme=light] #root .ds-children{border-color:var(--line)}
+:root[data-theme=light] #root .ds-hero{background:linear-gradient(102deg,#ffffff,#fbfbfb 42%,#f3f3f3);border-color:var(--line);box-shadow:0 3px 10px #26262604}
+:root[data-theme=light] #root :is(h1,h2,h3,.ds-caption strong,.ds-reopen strong,.ds-heading button:hover){color:var(--lit)}
+:root[data-theme=light] #root .ds-intro p{color:var(--body)}
+:root[data-theme=light] #root button.primary{color:white;background-color:#1c1c1c;border-color:#1c1c1c;box-shadow:0 2px 5px #16161620}
+:root[data-theme=light] #root button.primary:hover:not(:disabled){background-color:#373737;border-color:#373737;box-shadow:0 3px 9px #16161625}
+:root[data-theme=light] #root button.outline{color:var(--ink);background:var(--card);border-color:var(--edge2);box-shadow:0 1px 2px #16161608}
+:root[data-theme=light] #root button.outline:hover{background:var(--soft);border-color:#b2b2b2}
+:root[data-theme=light] #root :is(.ds-quiet,.ds-table,.ds-launch,.ds-replace){background:var(--card);border-color:var(--line);box-shadow:0 1px 3px #1a1a1a05}
+:root[data-theme=light] #root .ds-launch:hover{background:#fcfcfc;border-color:#c6c6c6;box-shadow:0 5px 15px #1c1c1c0c}
+:root[data-theme=light] #root .ds-symbol{background:linear-gradient(145deg,#fafafa,#f0f0f0);color:var(--ink);box-shadow:inset 0 0 0 1px #1b1b1b10,0 1px 2px #0001}
+:root[data-theme=light] #root :is(.ds-quiet,.ds-quiet svg,.ds-heading button,.ds-launch>svg,.ds-entry small,.ds-name span,.ds-entry>button:last-child,.ds-kit small,.ds-pin,.ds-pinbar small,.ds-add-tool,.ds-overview h4,.ds-overview small,.ds-overview>small:last-child){color:var(--muted)}
+:root[data-theme=light] #root :is(.ds-pin[aria-pressed=true],.ds-pin:hover,.ds-entry .starred,.starred svg){color:var(--ink)}
+:root[data-theme=light] #root .ds-pin[aria-pressed=false]{color:#868686}
+:root[data-theme=light] #root :is(.ds-entry,.ds-total,.ds-pinbar button,.ds-replace button){border-color:var(--line)}
+:root[data-theme=light] #root .ds-entry:has(button:hover){background:#ffffff;box-shadow:17px 0 #ffffff,-17px 0 #ffffff}
+:root[data-theme=light] #root .ds-reopen:hover{background:transparent}
+:root[data-theme=light] #root .ds-replace button{background:var(--soft)}
+:root[data-theme=light] #root .ds-replace button:hover{background:var(--selected)}
+:root[data-theme=light] .ds-stat div{background:var(--soft)}
+:root[data-theme=light] .ds-stat i{background:#5a5a5a}
+
+/* Library, viewer and settings */
+:root[data-theme=light] #root :is(.file-count,.modes,.info h3 small,.controls output,.pages input,.vp-theme-row>div){background:var(--soft);color:var(--body)}
+:root[data-theme=light] #root :is(.tools select,.sort,.modes button,.path p,.vt-preview button,section .hint,section>small:last-child,.empty p){color:var(--muted)}
+:root[data-theme=light] #root :is(.tools select,.sort){background-color:transparent}
+:root[data-theme=light] #root .modes:before{background:var(--card);box-shadow:0 1px 3px #0002}
+:root[data-theme=light] #root .modes button{background:transparent}
+:root[data-theme=light] #root :is(.modes button.active,.modes button:hover,.tile .filename,dd,.info h3,.project-copy h2,.font-stage){color:var(--ink)}
+:root[data-theme=light] #root .checks{background:conic-gradient(#f9f9f9 25%,#eeeeee 0 50%,#f9f9f9 0 75%,#eeeeee 0) 0 0/20px 20px}
+:root[data-theme=light] #root .scroller button.tile{background:var(--card);border-color:var(--line)}
+:root[data-theme=light] #root .scroller button.row{border-color:var(--line)}
+:root[data-theme=light] #root .scroller button:is(.tile,.row):hover{background:#f7f7f7;border-color:#c4c4c4}
+:root[data-theme=light] #root .scroller button:is(.tile,.row).selected{background:var(--selected);border-color:#676767;box-shadow:0 2px 6px #0001}
+:root[data-theme=light] #root .info .large-thumb:hover{border-color:var(--edge2)}
+:root[data-theme=light] #root .vt-file button{background:var(--soft);border-color:var(--line)}
+:root[data-theme=light] #root .vt-file button:hover{background:var(--selected)}
+:root[data-theme=light] #root :is(.warning,[role=alert],.project-note,.vp-size .vmsg){color:var(--alert)}
+:root[data-theme=light] #root [role=alert]{background:#f5f5f5}
+:root[data-theme=light] #root .veil{background:#29292942}
+:root[data-theme=light] #root .veil section{background:var(--panel);border-color:var(--line);box-shadow:0 18px 64px #1f1f1f30}
+:root[data-theme=light] .veil section select{background:var(--soft);border-color:var(--line)}
+:root[data-theme=light] #root .vp-theme-row button{color:var(--muted)}
+:root[data-theme=light] #root .vp-theme-row button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+:root[data-theme=light] :is(.veil label,.vt-sub) input[type=checkbox]{background:var(--edge2)}
+:root[data-theme=light] :is(.veil label,.vt-sub) input[type=checkbox]:checked{background:var(--ink)}
+:root[data-theme=light] :is(.veil label,.vt-sub) input[type=checkbox]:before{background:white}
+:root[data-theme=light] #root :is(.viewer,.project-body,.font-stage,.video-stage,.font-error){background:var(--base)}
+:root[data-theme=light] #root :is(.project-card,.font-side,.model-view,.inspector,.segment,.vp-size,.font-edit>input){background:var(--panel);border-color:var(--line);color:var(--ink)}
+:root[data-theme=light] #root :is(.segment button,.tree-item,.m-heading small,.m-heading button,.model-status,.metrics,.lighting,.tree-item button,.font-hint,.font-error p,.font-title p,.font-note,.font-kicker,.font-side dt,.font-edit label,.video-meta,.video-help,.project-hint,.project-kicker,.project-copy dt,.project-software,.project-lead,.document-error p,.vp-size details,.vp-size small,.vp-size #result small,.vp-size #ratio){color:var(--muted)}
+:root[data-theme=light] #root :is(.metrics b,.font-title h2,.font-error h3,.font-side dd,.font-specimen,.vp-size strong,.vp-size b,.vp-size #result b,.project-software span){color:var(--ink)}
+:root[data-theme=light] #root .model-view :is(.segment button[aria-pressed=true],.tree-item:hover,button[aria-pressed=true]:not(.lighting button)){background:var(--selected);color:var(--ink)}
+:root[data-theme=light] #root .lighting button[aria-pressed=true]{outline-color:var(--ink)}
+:root[data-theme=light] #root .vp-size :is(button,input,select,#copy){background:var(--soft);border-color:var(--line);color:var(--ink)}
+:root[data-theme=light] #root .vp-size :is(button,select,#copy):hover{background:var(--selected)}
+:root[data-theme=light] #root .project-card{box-shadow:0 15px 55px #1d1d1d0f}
+:root[data-theme=light] #root :is(.project-mark,.project-thumb){color:white}
+:root[data-theme=light] .vp-large{background:var(--base);color:var(--ink);border-color:var(--line)}
+:root[data-theme=light] .vp-large .zoom-bar{background:var(--panel);border-color:var(--line)}
+:root[data-theme=light] .vp-large button{background:var(--soft);color:var(--ink);border-color:var(--line)}
+
+/* Tool windows. Swatches and photo pixels retain their original colours. */
+:root[data-theme=light] :is(dialog.vp-sc,dialog.vt-dialog,.vp-sc .prompt){--vf-border:var(--line);background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:0 22px 88px #1c1c1c29;color-scheme:light}
+:root[data-theme=light] dialog::backdrop{background:#27272746}
+:root[data-theme=light] :is(.vt-heading,.vp-sc header,.vp-sc footer,.vp-sc .rail,.vp-sc .options,.vt-export,.vx-foot,.va-foot,.vf-pager){background:var(--panel);border-color:var(--line)}
+:root[data-theme=light] :is(.vt-dialog,.vp-sc) :is(small,.vt-heading svg,.vt-heading>b::after,.vt-values svg,.vt-history,.vt-status,.vt-progress,.vt-row small,.vt-notes,.vt-sub label,.vf-info,.vf-hints,.vf-row svg,.vf-paths,.vf-picked,.vf-ms,.vf-pager,.vf-empty svg,.vx-count,.vx-file small,.vx-note,.va-head span,.va-foot,.va-line span:nth-child(2),.va-line span:last-child,header span,header svg,footer,.options .line,.options small,.desk .hint,.options #tips){color:var(--muted)}
+:root[data-theme=light] :is(.vt-dialog,.vp-sc) :is(.vt-files,.vx-content,.desk,.va-head,.vf-columns,.vt-row img,.vx-glyph,.vx-tag){background:var(--soft);color:var(--body);border-color:var(--line)}
+:root[data-theme=light] :is(.vt-dialog,.vp-sc) :is(.vt-drop,.vx-zero,.desk:has(.empty-scan:not([hidden])) .table){background:linear-gradient(160deg,#ffffff,#f8f8f8);border-color:var(--edge2)}
+:root[data-theme=light] :is(.vt-dialog,.vp-sc) :is(.empty-scan svg,.vt-illus svg,.vx-emblem){color:var(--body)}
+:root[data-theme=light] .vt-dialog .vt-illus svg+svg{background:var(--card);border-color:var(--edge2)}
+:root[data-theme=light] :is(.vt-dialog,.vp-sc) :is(button,select):not(.handle){background-color:var(--soft);color:var(--ink);border-color:var(--line)}
+:root[data-theme=light] :is(.vt-dialog,.vp-sc) :is(.vt-values button,.vt-x,.vt-reset,.vt-clear,.vt-row button,.vf-columns button,.vf-tools .vf-clear,.list button,.bar button:not([aria-pressed=true])){background-color:transparent;color:var(--body);border-color:transparent}
+:root[data-theme=light] :is(.vt-dialog,.vp-sc) button:not(.handle):enabled:hover{background-color:var(--selected);color:var(--ink)}
+:root[data-theme=light] :is(.vt-dialog,.vp-sc) :is(button.vt-primary,button.primary,.vt-formats button[aria-pressed=true],.bar button[aria-pressed=true]){background:var(--ink);border-color:var(--ink);color:white}
+:root[data-theme=light] :is(.vt-dialog,.vp-sc) :is(button.vt-primary,button.primary,.vt-formats button[aria-pressed=true],.bar button[aria-pressed=true]):enabled:hover{background:#3b3b3b;color:white}
+:root[data-theme=light] .vp-sc .list button[aria-pressed=true]{background:var(--selected);border-color:#7c7c7c;color:var(--ink)}
+:root[data-theme=light] .vp-sc .bar #auto:before{background:var(--line)}
+:root[data-theme=light] :is(.vt-dialog,.vp-sc) :is(hr,.vt-row,.vx-file,.va-line,.vf-row,.vt-heading>b::after){border-color:var(--line)}
+:root[data-theme=light] .vt-dialog :is(.vf-columns button.sorted,.vf-row>div,.vf-query input,.vf-query svg,.va-line span:first-child,.va-list,.va-tools input,.va-tools svg){color:var(--ink)}
+:root[data-theme=light] .vt-dialog :is(.vf-query,.va-tools label){background:var(--base);border-color:var(--edge2)}
+:root[data-theme=light] .vt-dialog :is(.vf-query,.va-tools label):focus-within{border-color:#868686}
+:root[data-theme=light] .vt-dialog :is(.vf-list,.vf-empty){background:var(--panel)}
+:root[data-theme=light] .vt-dialog .vf-row{color:var(--muted)}
+:root[data-theme=light] .vt-dialog :is(.vf-row,.va-line,.vt-row):hover{background:var(--soft)}
+:root[data-theme=light] .vt-dialog .vf-row[aria-selected=true]{box-shadow:inset 2px 0 var(--ink)}
+:root[data-theme=light] .vt-dialog .vf-row mark{background:#fff0b0;color:var(--ink)}
+:root[data-theme=light] .vt-dialog .vx-wrong .vx-tag{background:#fff2de;color:var(--alert)}
+:root[data-theme=light] .vt-dialog :is(.vt-row.vt-bad small,.va-pending span:last-child){color:var(--alert)}
+:root[data-theme=light] .vt-dialog .va-active span:nth-child(3){color:#17664e}
+:root[data-theme=light] .vt-dialog :is(.vt-history button,.vt-sample){box-shadow:inset 0 0 0 1px #0002;outline-color:var(--ink)}
+
+/* A separate paper behind Corel paths, independent of UI theme. */
+#root .stage.paper{background:#282828}
+:root[data-theme=light] #root .stage.paper{background:#f5f5f5}
+#root .stage.paper .canvas{background:#fff;box-shadow:0 3px 18px #0d0d0d33,0 0 0 1px #15151515}
+#root .stage.paper .canvas:has(img[data-paper=charcoal]){background:#252525}
+:root #root :is(.thumb,.large-thumb).checks:has(img[data-paper]){background:white}
+:root #root :is(.thumb,.large-thumb).checks:has(img[data-paper=charcoal]){background:#252525}
+#root :is(.thumb,.large-thumb) img.vp-hairline{filter:drop-shadow(0 0 0 #161616) drop-shadow(0 0 0 #161616)}
+#root :is(.thumb,.large-thumb) img.vp-hairline[data-paper=charcoal]{filter:drop-shadow(0 0 0 white) drop-shadow(0 0 0 white)}
+#root .stage.paper .canvas.vp-fit-line img.vp-hairline{filter:drop-shadow(0 0 0 #141414cc) drop-shadow(0 0 0 #14141480)}
+#root .stage.paper .canvas.vp-fit-line img.vp-hairline[data-paper=charcoal]{filter:drop-shadow(0 0 0 #ffffffcc) drop-shadow(0 0 0 #ffffff80)}
+:root[data-theme=light] #root .stage.dark .document-error,:root[data-theme=light] #root .stage.dark .document-error h3{color:#efefef}
+:root[data-theme=light] #root .stage.dark .document-error p{color:#cdcdcd}
+
+:root[data-theme=light] .vp-sc #paste kbd{color:var(--muted);border-color:var(--edge2)}
+:root[data-theme=light] .vp-large .zoom-info{color:var(--body);background:var(--panel);border-color:var(--line)}
+:root[data-theme=light] .vp-large .zoom-info small,:root[data-theme=light] #root>header .search input::placeholder,:root[data-theme=light] .vf-query input::placeholder{color:var(--muted)}
+:root[data-theme=light] #root .ds-entry>button.starred,:root[data-theme=light] #root .ds-branch[aria-expanded=false].active{color:var(--ink)}
+:root[data-theme=light] #root .grid button.tile:hover{box-shadow:0 4px 14px #1c1c1c12}
+:root[data-theme=light] #root .preview-layer .viewer .stage.dark{background:#101010}
+:root[data-theme=light] .vt-dialog.vt-find .vf-tools button:hover:enabled:not(.vt-primary){background-color:var(--selected)}
+:root[data-theme=light] .vp-sc :is(.options,.bar) button.primary:hover:enabled{color:white}
+:root[data-theme=light] .vt-dialog .vt-formats button[aria-pressed=true]:hover{color:white}

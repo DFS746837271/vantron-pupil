@@ -1,0 +1,186 @@
+/* Customer workspace */
+:root{--nav:clamp(196px,16.8vw,240px);--top:64px;--base:#101013;--panel:#18181b;--line:#2c2c31;--ds-gap:clamp(22px,3vw,56px)}
+#root:has(.ds-workspace){grid-template-rows:var(--top) minmax(0,1fr)}
+#root>header{background:#161619;padding-right:var(--gutter)}
+#root>header .brand{padding-left:20px;padding-right:13px;gap:10px;letter-spacing:.15px;margin-right:calc(var(--gutter) - 10px)}
+#root>header .brand small{font-size:10px;letter-spacing:1.05px;color:#b7b7c2}
+#root>header .brand img{width:32px;height:32px}
+#root>header>button{color:#c3c3ce}
+#root>header :is(button,.search){border-radius:8px}
+#root>header>button:disabled{opacity:.27}
+#root>header .ds-route{padding-left:18px;border-left:1px solid #34343a;margin:0 auto 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;letter-spacing:.25px;line-height:20px;font-size:15px}
+#root>header .search{flex:0 1 clamp(260px,31vw,516px);height:35px;margin:0 7px 0 24px;padding:0 9px 0 12px;background:#0f0f12;border-color:#343439}
+#root>header .search input::placeholder{color:#85858f}
+#root>header .search kbd{display:block;font-size:11px;color:#aaaab6}
+#root>header button.ds-find{width:auto;gap:8px;font-size:13px;white-space:nowrap;padding:0 10px;color:#e1e1e7}
+#root>header button.ds-find svg{width:17px}
+#root>header button[title="设置"]{margin-left:9px}
+#root>header button[title="设置"]:before{content:"";position:absolute;width:1px;height:17px;margin-right:48px;background:#36363c}
+#root .workspace.ds-workspace{grid-template-columns:var(--rail) minmax(0,1fr)}
+#root .ds-nav{padding:18px 13px 20px;background:#161619;overflow:auto;min-width:0;overscroll-behavior:contain}
+#root .ds-nav h4{margin:18px 12px 6px;height:21px;font-size:12px;color:#9898a3;letter-spacing:.35px;justify-content:space-between}
+#root .ds-nav h4:last-of-type{display:flex}
+#root .ds-nav h4 button{border:0;background:none;color:inherit;min-width:0;padding:0;height:23px}
+#root .ds-nav .ds-group{width:100%;font:inherit;justify-content:space-between;letter-spacing:inherit}
+#root .ds-nav h4 button:hover{color:white}
+#root .ds-nav h4 svg{width:15px;height:15px}
+#root .ds-nav .ds-add{width:24px;margin-right:-5px}
+#root .ds-nav>button{height:clamp(33px,4.41vh,42px);gap:12px;margin-bottom:3px;padding:0 13px;letter-spacing:.1px;font-size:14px;color:#ceced6}
+#root .ds-nav>button svg{width:18px;height:18px}
+#root .ds-nav>button.active{background:#303035;box-shadow:0 1px 2px #0002,inset 0 0 0 1px #ffffff0c;color:#fff}
+#root .ds-nav>button.active:before{left:1px;height:15px;top:calc(50% - 7.5px);box-shadow:none}
+#root .ds-nav .ds-branch>svg:last-child{margin-left:auto;width:14px;color:#a3a3ae}
+#root .ds-nav :is(.ds-branch,.ds-group)[aria-expanded=false]>svg:last-child{transform:rotate(-90deg)}
+#root .ds-nav .ds-children{display:grid;margin:1px 0 5px 21px;border-left:1px solid #38383e;gap:2px;padding-left:8px}
+#root .ds-nav .ds-children button{justify-content:start;gap:9px;font-size:13px;height:32px;color:#bdbdc7}
+#root .ds-nav .ds-children svg{width:15px}
+#root .ds-nav .ds-children .active{color:white;background:#303035}
+#root .ds-nav .ds-folder{border:1px dashed #ffffff24;color:#a6a6b2;font-size:12px;height:34px;justify-content:center}
+#root .ds-nav .ds-folder:before{content:'+';font-size:17px}
+#root .ds-nav>button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#root .ds-scroll{overflow:auto;scrollbar-width:thin;scrollbar-color:#414149 transparent;min-height:0;flex:1}
+#root .ds-content{max-width:1370px;margin:auto;padding:clamp(22px,4vh,46px) var(--ds-gap) 32px}
+#root .ds-hero{position:relative;isolation:isolate;display:flex;align-items:center;padding:0 clamp(25px,4cqw,63px);border:1px solid #ffffff1c;background:linear-gradient(112deg,#212126 0,#1b1b20 40%,#18181d);height:clamp(220px,min(31vh,27cqw),326px);border-radius:16px;overflow:hidden;box-shadow:inset 0 1px #ffffff06}
+.ds-hero canvas{position:absolute;inset:0 0 0 auto;height:100%;width:auto;max-width:none;z-index:-1;pointer-events:none}
+.ds-intro h1{margin:0;color:#fafafa;font-size:clamp(25px,3cqw,38px);line-height:1.35;letter-spacing:.9px;font-weight:650}
+.ds-intro p{font-size:14px;margin:10px 0 0;line-height:1.6;color:#b1b1bc;letter-spacing:.25px}
+.ds-actions{display:flex;align-items:center;gap:12px;margin-top:27px}
+#root .ds-actions button{display:flex;gap:8px;height:39px;padding:0 17px;border-radius:8px;font-size:14px;margin:0}
+#root .ds-actions button.outline{background:#29292e;color:#f1f1f4;border-color:#ffffff38}
+#root .ds-actions button.outline:hover{background:#ffffff15;border-color:#ffffff68}
+#root .ds-actions button svg{width:17px;height:17px}
+.ds-heading{display:flex;align-items:center;justify-content:space-between;margin:clamp(24px,3.8vh,40px) 0 13px;gap:8px;min-height:28px}
+.ds-heading h2{margin:0;font-size:17px;color:#f3f3f7;letter-spacing:.35px;font-weight:600}
+#root .ds-heading>button{color:#aaaab6;gap:3px;font-size:13px;height:28px;padding:0 2px 0 8px}
+#root .ds-heading>button:hover{color:white;background:none}
+.ds-heading>button svg{height:15px;width:15px}
+.ds-quick,.ds-kit{display:grid;grid-template-columns:repeat(var(--pins,3),minmax(0,1fr));gap:clamp(10px,1.4cqw,20px)}
+#root .ds-launch{width:100%;text-align:left;min-width:0;white-space:nowrap;height:clamp(78px,10.5vh,100px);justify-content:flex-start;border:1px solid #ffffff13;border-radius:12px;padding:0 clamp(12px,1.65cqw,25px);gap:clamp(10px,1.24cqw,18px);background-color:#1c1c20}
+#root .ds-launch:hover{background-color:#242429;border-color:#ffffff2e}
+.ds-launch>svg{width:16px;color:#858591;margin-left:auto;flex:none}
+.ds-launch:hover>svg{color:#f8f8fa}
+.ds-symbol{display:grid;place-items:center;width:clamp(36px,4.15cqw,50px);aspect-ratio:1;flex:none;border-radius:11px;color:#f3f3f8;background:linear-gradient(145deg,#3d3d45,#27272e);box-shadow:inset 0 0 0 1px #ffffff0a,inset 0 1px #ffffff17,0 2px 4px #0002}
+.ds-symbol svg{width:55%;height:55%;stroke-width:1.55}
+.ds-caption strong{font-size:15px;font-weight:550;display:block;color:#f1f1f6;letter-spacing:.22px}
+.ds-quick small{display:none}
+#root button.ds-add-tool{border:1px dashed var(--line);color:#bbb;width:100%;height:74px}
+.ds-quiet,.ds-table{border:1px solid #ffffff10;background:#18181b;border-radius:12px;overflow:hidden}
+.ds-quiet{display:flex;align-items:center;justify-content:center;gap:14px;min-height:clamp(102px,16vh,158px);color:#9999a5;font-size:13px}
+.ds-quiet>svg{height:26px;width:26px;stroke-width:1.4;color:#888893}
+.ds-entry{display:flex;align-items:center;margin:0 17px;gap:12px}
+.ds-entry+.ds-entry{border-top:1px solid #ffffff0f}
+#root .ds-reopen{flex:1;display:grid;grid-template-columns:40px minmax(0,1fr) 15% 15%;gap:16px;height:63px;align-items:center;justify-items:start;text-align:left;min-width:0;padding:0}
+#root .ds-reopen .ds-name{display:grid;width:100%;min-width:0;gap:3px}
+#root .ds-name span{font-size:12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:#9b9ba7}
+#root .ds-reopen strong{font-weight:500;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#root .ds-entry .thumb{width:40px;height:38px;aspect-ratio:auto;border-radius:6px;overflow:hidden;display:grid;place-items:center}
+.ds-entry small,.ds-entry>button:last-child{color:#a7a7b3;font-size:13px}
+#root .ds-entry:has(button:hover){background:#ffffff06;box-shadow:17px 0 #ffffff06,-17px 0 #ffffff06}
+#root .ds-reopen:hover{background:none}
+.ds-entry>button:last-child svg{width:17px}
+.ds-pinbar,.ds-replace{display:flex;align-items:center;gap:10px;min-height:36px}
+.ds-pinbar>svg{width:18px}
+.ds-pinbar small{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
+.ds-pinbar button{margin-left:auto;border:1px solid #ffffff20;padding:0 14px;font-size:13px}
+.ds-replace{padding:10px 15px;background:#212125;border-radius:9px;margin-top:18px;flex-wrap:wrap}
+.ds-replace button{font-size:13px;background:#333338;border:1px solid #ffffff14}
+.ds-kit-item{position:relative}
+#root .ds-kit .ds-launch{align-items:flex-start;flex-direction:column;justify-content:center;white-space:normal;padding:20px 23px;height:100%;min-height:clamp(146px,20vh,186px);gap:16px}
+.ds-kit .ds-launch>svg{display:none}
+.ds-kit .ds-caption small{margin-top:6px;display:block;font-size:13px;line-height:1.6;color:#acacb6}
+#root .ds-pin{position:absolute;right:12px;top:13px;color:#8c8c98}
+#root .ds-pin svg{width:17px;height:17px}
+#root .ds-pin[aria-pressed=true],#root .ds-pin:hover{color:#f0f0f2}
+#root .ds-pin:hover{background:#ffffff17}
+.ds-kit-item:has(.ds-pin:focus-visible){outline:1px solid #aaa;border-radius:12px}
+#root .workspace:not(.ds-workspace) main:has(.welcome-art) .tools:not(:has(.vd-launch)){display:none}
+#root .workspace:not(.ds-workspace) .empty:has(.welcome-art){padding-bottom:4vh}
+#root .ds-nav h4{padding:0}
+#root .ds-nav .ds-folder{margin-bottom:0}
+@media(max-height:630px){#root .ds-nav h4{margin-top:8px;height:18px}#root .ds-nav{padding-block:8px}}
+#root .workspace:not(.ds-workspace) .tools h2{font-size:18px}
+#root .workspace .ds-empty-actions{display:flex;align-items:center;justify-content:center}
+@container (max-width:935px){
+ #root .ds-quick .ds-launch{justify-content:center;gap:10px;padding:0 5px}
+ .ds-quick .ds-launch>svg{display:none}
+ .ds-intro p{font-size:13px}
+ .ds-quick .ds-caption strong{font-size:14px}
+ #root .ds-kit .ds-launch{padding:18px 16px}
+}
+@container (max-width:760px){
+ .ds-quick{grid-template-columns:repeat(min(var(--pins),2),minmax(0,1fr))}
+ #root .ds-quick .ds-launch{justify-content:flex-start;height:62px;padding:0 14px;gap:12px}
+ .ds-quick .ds-launch>svg{display:block}
+ #root .ds-hero{height:206px;padding:0 23px}
+ .ds-intro p{font-size:12px;letter-spacing:0}
+ #root .ds-actions button{height:36px;font-size:13px;padding:0 13px}
+ .ds-actions{margin-top:21px;gap:9px}
+ #root .ds-kit .ds-launch{min-height:142px;padding:12px 14px;gap:9px;justify-content:flex-start}
+ .ds-kit .ds-caption small{font-size:12px}
+ .ds-heading{margin:18px 0 10px}
+}
+@container (max-width:555px){
+ .ds-kit{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width:600px){
+ #root .ds-hero{height:188px;padding:0 17px}
+ .ds-intro h1{font-size:22px}
+ #root .ds-actions button{padding:0 10px}
+ .ds-intro p{max-width:238px}
+ #root .ds-reopen{grid-template-columns:36px minmax(0,1fr) 18%;gap:12px}
+ #root .ds-reopen small:last-child{display:none}
+}
+@media(max-width:980px){
+ :root{--nav:180px;--ds-gap:18px}
+ #root>header .brand{padding:0 8px 0 12px;gap:7px;font-size:16px}
+ #root>header .brand small{letter-spacing:.65px}
+ #root>header .ds-route{margin-left:5px;padding-left:11px;font-size:14px}
+ #root>header .search{margin-left:12px;flex-basis:27vw}
+ #root>header .search kbd{display:none}
+ #root>header button.ds-find{padding:0 7px}
+ #root .ds-nav{padding-inline:10px}
+ #root .ds-nav>button{font-size:13px}
+}
+@media(max-width:800px){
+ #root>header .search{flex-basis:180px}
+ #root>header button.ds-find span{display:none}
+}
+@media(max-height:750px){
+ :root{--top:55px}
+ #root .ds-nav{padding-block:12px}
+ #root .ds-nav>button{height:clamp(28px,4.4vh,35px);margin-bottom:1px}
+ #root .ds-nav h4{margin:10px 12px 3px}
+ .ds-heading{margin-top:20px;margin-bottom:9px}
+ #root .ds-content{padding-top:20px}
+}
+@media(max-height:620px){
+ #root .ds-content{padding-block:14px}
+ .ds-heading{margin-top:12px}
+ #root .ds-hero{height:174px}
+ #root .ds-intro h1{font-size:24px}
+ .ds-actions{margin-top:16px}
+ .ds-quiet{min-height:62px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.reduce-motion) .ds-content{animation:ds-arrive .27s var(--spring)}
+ html:not(.reduce-motion) .ds-children,html:not(.reduce-motion) .ds-replace{animation:ds-arrive .2s var(--spring)}
+ html:not(.reduce-motion) :is(.ds-symbol,.ds-launch>svg,.ds-actions svg,.ds-heading svg,.ds-hero canvas){transition:transform .36s var(--spring)}
+ html:not(.reduce-motion) .ds-heading button:hover svg,html:not(.reduce-motion) .ds-launch:hover>svg{transform:translateX(3px)}
+ html:not(.reduce-motion) .ds-actions button:hover svg,html:not(.reduce-motion) .ds-launch:hover .ds-symbol{transform:translateY(-2px)}
+ html:not(.reduce-motion) .ds-hero:hover canvas{transform:scale(1.018)}
+ html:not(.reduce-motion) #root .ds-nav .ds-branch[aria-expanded=false]:hover svg:last-child{transform:rotate(-90deg)}
+}
+@keyframes ds-arrive{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+#root .ds-overview .ds-total{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:4px 0 21px;border-bottom:1px solid #ffffff14}
+.ds-overview strong{font-size:18px;letter-spacing:.1px}
+#root .ds-overview small{font-size:12px;font-variant-numeric:tabular-nums;color:#bcbcc7}
+#root .ds-overview h4{color:#adadb8;padding:0;margin:21px 0 13px;font-size:13px}
+.ds-stat{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;margin-bottom:16px;font-size:13px}
+.ds-stat div{grid-column:1/-1;background:#ffffff0e;border-radius:4px}
+.ds-stat i{display:block;height:4px;background:#ceced7;border-radius:4px}
+#root .ds-overview>small:last-child{color:#9999a4;display:block;padding:10px 0 16px}
+@media(max-height:580px){
+ #root .ds-nav{padding-block:6px}
+ #root .ds-nav h4{margin-block:7px 2px}
+}

@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'self' https://input.pupil.invalid; base-uri 'none'">
+<style>
+*{box-sizing:border-box}body{--paper:#222226;--bg:#141416;--ink:#eeeef1;--dim:#acacb6;--line:#39393e;--soft:#303035;color-scheme:dark;font:14px/1.65 "Microsoft YaHei UI",sans-serif;background:var(--bg);color:var(--ink);margin:0;height:100vh;display:grid;grid-template-rows:58px minmax(0,1fr) 42px}
+body.light{--paper:white;--bg:#f4f5f6;--ink:#202124;--dim:#64646b;--line:#dedee1;--soft:#f2f2f3;color-scheme:light}
+header,footer,nav{display:flex;gap:10px;align-items:center}header,footer{padding:0 20px;background:var(--paper);border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);font-size:12px;color:var(--dim)}b,#tip{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}small{color:var(--dim)}
+button,input,select{font:inherit;color:inherit;border-radius:7px;border:1px solid var(--line);background:transparent;padding:5px 12px}
+button,select{cursor:pointer}button:hover{background:var(--soft)}button:disabled{opacity:.38;pointer-events:none}
+main{overflow:auto;padding:24px}article{max-width:1050px;background:var(--paper);padding:24px 32px;margin:auto;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
+section{white-space:pre-wrap;line-height:1.95;margin:10px 0}h3{font-size:15px;margin:20px 0 8px;border-bottom:1px solid var(--line);padding-bottom:8px}h3:first-child{margin-top:0}
+img,canvas{display:block;margin:auto;max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;cursor:zoom-in}
+img.big,canvas.big{max-width:none;max-height:none;cursor:zoom-out}
+table{width:100%;border-collapse:collapse;table-layout:fixed}td{padding:9px;border:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+nav{margin:0 0 16px;flex-wrap:wrap}input{flex:1;min-width:140px}label{display:flex;align-items:center;gap:5px}label input{min-width:auto}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.row span{flex:1;overflow-wrap:anywhere}.row strong{font-size:11px;color:var(--dim);width:68px;text-transform:uppercase}
+[hidden]{display:none!important}
+</style>
+<header><button id="close">←　返回</button><b id="name"></b><small id="type"></small><button id="prev">‹</button><span id="count"></span><button id="next">›</button><button id="locate">定位</button><button id="choose">其他应用打开</button></header>
+<main><article>正在读取文件…</article></main>
+<footer><span id="tip">本机预览</span><span id="state"></span></footer><script type="module" src="more.js"></script></html>
